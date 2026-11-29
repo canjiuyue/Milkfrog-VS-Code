@@ -2,3 +2,6 @@
 Game_Project/Game_Project/x64/
 Game_Project/x64/
 *.user
+
+# agent sandbox: experimental code and generated art, never committed
+/agent/

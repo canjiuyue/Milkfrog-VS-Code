@@ -17,6 +17,8 @@ private:
     vector<Button> buttons;
     SceneManager* manager;
     string title;
+
+    Vector2 player_pos{};
 public:
     PlaceholderLevelScene(SceneManager* sm, const string& t);
 
