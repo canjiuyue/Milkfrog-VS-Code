@@ -174,7 +174,10 @@
     <ClInclude Include="PlaceholderLevelScene.h" />
   </ItemGroup>
   <ItemGroup>
-    <Text Include="raylib.txt" />
+    <Text Include="..\resource\raylib.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="..\resource\LevelScene.png" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

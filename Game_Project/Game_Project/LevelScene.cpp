@@ -22,6 +22,11 @@ void LevelScene::OnEnter()
     buttons.emplace_back(startX, startY + gap, btnWidth, btnHeight, "Level 2", [this]() {  m_switch_to_level_2 = true; });
     buttons.emplace_back(startX, startY + gap * 2, btnWidth, btnHeight, "Level 3", [this]() { m_switch_to_level_3 = true; });
     buttons.emplace_back(50, 50, 200, 50, "Back", [this]() { m_switch_to_character = true; });
+
+    bgPath = "..\\resource\\LevelScene.png";
+    bgMark = false;
+    bgObject = LoadTexture(bgPath);
+    if (bgObject.id != 0) bgMark = true;
 }
 
 void LevelScene::Update(float dt)
@@ -63,6 +68,13 @@ void LevelScene::Update(float dt)
 
 void LevelScene::Draw()
 {
+    if (bgMark)
+    {
+         Rectangle src = { 0, 0, (float)bgObject.width, (float)bgObject.height };
+         Rectangle dst = { 0, 0, 1200, 1200 }; 
+         DrawTexturePro(bgObject, src, dst, Vector2{ 0, 0 }, 0.0f, WHITE);
+    }
+
     string t = "Select Level...";
     int w = MeasureText(t.c_str(), 60);
     DrawText(t.c_str(), (1200 - w) / 2, 200, 60, RED);
@@ -70,5 +82,14 @@ void LevelScene::Draw()
     for (auto& btn : buttons)
     {
         btn.Draw();
+    }
+}
+
+void LevelScene::OnExit() 
+{
+    if (bgMark) 
+    {
+        UnloadTexture(bgObject);
+        bgMark = false;
     }
 }
