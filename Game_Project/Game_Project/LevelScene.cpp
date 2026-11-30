@@ -23,7 +23,7 @@ void LevelScene::OnEnter()
     buttons.emplace_back(startX, startY + gap * 2, btnWidth, btnHeight, "Level 3", [this]() { m_switch_to_level_3 = true; });
     buttons.emplace_back(50, 50, 200, 50, "Back", [this]() { m_switch_to_character = true; });
 
-    bgPath = "..\\resource\\LevelScene.png";
+    bgPath = "..\\resource\\Level_Selection.png";
     bgMark = false;
     bgObject = LoadTexture(bgPath);
     if (bgObject.id != 0) bgMark = true;
@@ -43,19 +43,19 @@ void LevelScene::Update(float dt)
 
     if (m_switch_to_level_1)
     {
-        manager->SwitchTo(SceneName::Level1);
+        manager->SwitchTo(SceneName::Level_1);
         m_switch_to_level_1 = false;
     }
 
     if (m_switch_to_level_2)
     {
-        manager->SwitchTo(SceneName::Level2);
+        manager->SwitchTo(SceneName::Level_2);
         m_switch_to_level_2 = false;
     }
 
     if (m_switch_to_level_3)
     {
-        manager->SwitchTo(SceneName::Level3);
+        manager->SwitchTo(SceneName::Level_3);
         m_switch_to_level_3 = false;
     }
 

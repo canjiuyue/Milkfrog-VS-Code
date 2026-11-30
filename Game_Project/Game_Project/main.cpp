@@ -10,6 +10,7 @@
 #include "LoadScene.h"
 #include "OptionsScene.h"
 #include "PlaceholderLevelScene.h"
+#include "Level_1.h"
 
 using namespace std;
 
@@ -20,9 +21,9 @@ CharacterSelectionScene CharacterSelection(&SM);
 LevelScene Level(&SM);
 LoadScene Load(&SM);
 OptionsScene Options(&SM);
-PlaceholderLevelScene Level1(&SM, "Level 1");
-PlaceholderLevelScene Level2(&SM, "Level 2");
-PlaceholderLevelScene Level3(&SM, "Level 3");
+Level_1Scene Level_1(&SM);
+PlaceholderLevelScene Level_2(&SM, "Level 2");
+PlaceholderLevelScene Level_3(&SM, "Level 3");
 
 int main()
 {
@@ -32,9 +33,9 @@ int main()
     SM.RegisterScene(SceneName::Level, &Level);
     SM.RegisterScene(SceneName::Load, &Load);
     SM.RegisterScene(SceneName::Options, &Options);
-    SM.RegisterScene(SceneName::Level1, &Level1);
-    SM.RegisterScene(SceneName::Level2, &Level2);
-    SM.RegisterScene(SceneName::Level3, &Level3);
+    SM.RegisterScene(SceneName::Level_1, &Level_1);
+    SM.RegisterScene(SceneName::Level_2, &Level_2);
+    SM.RegisterScene(SceneName::Level_3, &Level_3);
 
     InitWindow(1200, 1200, "Touhou Red Magic Castle");
     SetTargetFPS(60);

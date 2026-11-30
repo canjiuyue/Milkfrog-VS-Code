@@ -54,6 +54,9 @@
     <ClCompile Include="CharacterSkill.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="Level_1.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="SceneName.h">
@@ -92,6 +95,9 @@
     <ClInclude Include="CharacterSkill.h">
       <Filter>头文件</Filter>
     </ClInclude>
+    <ClInclude Include="Level_1.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Text Include="..\resource\raylib.txt">
@@ -100,6 +106,9 @@
   </ItemGroup>
   <ItemGroup>
     <Image Include="..\resource\LevelScene.png">
+      <Filter>资源文件</Filter>
+    </Image>
+    <Image Include="..\resource\Level_Selection.png">
       <Filter>资源文件</Filter>
     </Image>
   </ItemGroup>
