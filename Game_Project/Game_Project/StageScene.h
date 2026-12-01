@@ -10,7 +10,7 @@ using namespace std;
 
 class SceneManager;
 
-class PlaceholderLevelScene : public Scene
+class StageScene : public Scene
 {
 private:
     bool m_switch_to_level = false;
@@ -19,8 +19,16 @@ private:
     string title;
 
     Vector2 player_pos{};
+
+    Texture2D bgTex{};
+    float     bgY = 0.0f;
+    float     bgSway = 0.0f;
+    float     bgSwayY = 0.0f;
+
+    unsigned long long GAME_TICK = 0;
+
 public:
-    PlaceholderLevelScene(SceneManager* sm, const string& t);
+    StageScene(SceneManager* sm, const string& t);
 
     void OnEnter() override;
 

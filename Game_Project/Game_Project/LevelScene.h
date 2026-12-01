@@ -18,6 +18,11 @@ private:
     bool m_switch_to_level_3 = false;
     vector<Button> buttons;
     SceneManager* manager;
+
+    Texture2D bgObject{};
+    bool bgMark = false;
+    const char* bgPath = nullptr;
+
 public:
     LevelScene(SceneManager* sm);
 
@@ -26,4 +31,6 @@ public:
     void Update(float dt) override;
 
     void Draw() override;
+
+    void OnExit() override;
 };

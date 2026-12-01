@@ -9,7 +9,7 @@
 #include "LevelScene.h"
 #include "LoadScene.h"
 #include "OptionsScene.h"
-#include "PlaceholderLevelScene.h"
+#include "StageScene.h"
 
 using namespace std;
 
@@ -20,9 +20,9 @@ CharacterSelectionScene CharacterSelection(&SM);
 LevelScene Level(&SM);
 LoadScene Load(&SM);
 OptionsScene Options(&SM);
-PlaceholderLevelScene Level1(&SM, "Level 1");
-PlaceholderLevelScene Level2(&SM, "Level 2");
-PlaceholderLevelScene Level3(&SM, "Level 3");
+StageScene Level1(&SM, "Level 1");
+StageScene Level2(&SM, "Level 2");
+StageScene Level3(&SM, "Level 3");
 
 int main()
 {

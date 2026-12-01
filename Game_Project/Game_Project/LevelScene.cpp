@@ -12,6 +12,14 @@ void LevelScene::OnEnter()
     cout << "Level Selection" << endl;
     buttons.clear();
 
+    bgPath = "..\\resource\\Level_Selection.png";
+    bgMark = false;
+    bgObject = LoadTexture(bgPath);
+    if (bgObject.id != 0)
+    {
+        bgMark = true;
+    }
+
     float btnWidth = 300;
     float btnHeight = 60;
     float startX = (1200 - btnWidth) / 2;
@@ -63,6 +71,23 @@ void LevelScene::Update(float dt)
 
 void LevelScene::Draw()
 {
+    if (bgMark)
+    {
+        // Cover-fill: scale up to fill the window, crop the overflow.
+        // Stretching 1920x1080 straight to 1200x1200 squashes it.
+        const float W = (float)GetScreenWidth();
+        const float H = (float)GetScreenHeight();
+        const float sx = W / (float)bgObject.width;
+        const float sy = H / (float)bgObject.height;
+        const float scale = (sx > sy) ? sx : sy;
+
+        Rectangle src = { (bgObject.width - W / scale) * 0.5f,
+                          (bgObject.height - H / scale) * 0.5f,
+                          W / scale, H / scale };
+        Rectangle dst = { 0, 0, W, H };
+        DrawTexturePro(bgObject, src, dst, Vector2{ 0, 0 }, 0.0f, WHITE);
+    }
+
     string t = "Select Level...";
     int w = MeasureText(t.c_str(), 60);
     DrawText(t.c_str(), (1200 - w) / 2, 200, 60, RED);
@@ -70,5 +95,14 @@ void LevelScene::Draw()
     for (auto& btn : buttons)
     {
         btn.Draw();
+    }
+}
+
+void LevelScene::OnExit()
+{
+    if (bgMark)
+    {
+        UnloadTexture(bgObject);
+        bgMark = false;
     }
 }

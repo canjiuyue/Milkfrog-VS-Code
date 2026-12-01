@@ -157,7 +157,7 @@
     <ClCompile Include="CharacterSelectionScene.cpp" />
     <ClCompile Include="LevelScene.cpp" />
     <ClCompile Include="OptionsScene.cpp" />
-    <ClCompile Include="PlaceholderLevelScene.cpp" />
+    <ClCompile Include="StageScene.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Character.h" />
@@ -171,10 +171,13 @@
     <ClInclude Include="CharacterSelectionScene.h" />
     <ClInclude Include="LevelScene.h" />
     <ClInclude Include="OptionsScene.h" />
-    <ClInclude Include="PlaceholderLevelScene.h" />
+    <ClInclude Include="StageScene.h" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="raylib.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="..\resource\bg_grid_1280x2400.png" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
