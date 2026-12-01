@@ -177,6 +177,10 @@
     <Text Include="raylib.txt" />
   </ItemGroup>
   <ItemGroup>
+    <Image Include="..\resource\LevelScene.png" />
+    <Image Include="..\resource\Level_Selection.png" />
+  </ItemGroup>
+  <ItemGroup>
     <Image Include="..\resource\bg_grid_1280x2400.png" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
