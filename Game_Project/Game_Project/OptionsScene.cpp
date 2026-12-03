@@ -1,6 +1,7 @@
 #include <iostream>
 
 #include "OptionsScene.h"
+#include "Options.h"
 #include "SceneManager.h"
 
 using namespace std;

@@ -8,6 +8,7 @@
 #include "CharacterSelectionScene.h"
 #include "LevelScene.h"
 #include "LoadScene.h"
+#include "Options.h"
 #include "OptionsScene.h"
 #include "StageScene.h"
 
@@ -35,6 +36,8 @@ int main()
     SM.RegisterScene(SceneName::Level1, &Level1);
     SM.RegisterScene(SceneName::Level2, &Level2);
     SM.RegisterScene(SceneName::Level3, &Level3);
+
+    Load_Options("..\\resource\\options.ini");
 
     InitWindow(1200, 1200, "Touhou Red Magic Castle");
     SetTargetFPS(60);

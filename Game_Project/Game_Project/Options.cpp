@@ -1,3 +1,5 @@
+#define _CRT_SECURE_NO_WARNINGS
+
 #include "Options.h"
 #include <cstdio>
 #include <cstdlib>
