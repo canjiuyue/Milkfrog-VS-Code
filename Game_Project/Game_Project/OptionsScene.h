@@ -15,6 +15,9 @@ private:
     bool m_switch_to_menu = false;
     vector<Button> buttons;
     SceneManager* manager;
+
+    bool auto_fire = false;//每次在cpp里初始化，从硬盘读取setting详细信息;
+
 public:
     OptionsScene(SceneManager* sm);
 
