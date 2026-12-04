@@ -2,6 +2,7 @@
 
 #include <string>
 #include <vector>
+#include <deque>
 
 #include "Scene.h"
 #include "Button.h"
@@ -9,6 +10,32 @@
 using namespace std;
 
 class SceneManager;
+
+struct player_bullet
+{
+    Vector2 location{};
+    float speed = 500.0f;
+    float radius = 2.0f;
+    Color color = RED;
+};
+
+struct Enemy
+{
+    Vector2 location{};
+    Vector2 velocity{};
+    float hp = 1.0f;
+    float radius = 16.0f;
+    float shoot_timer = 0.0f;
+    Color color = MAROON;
+};
+
+struct enemy_bullet
+{
+    Vector2 location{};
+    Vector2 velocity{};
+    float   radius = 3.0f;
+    Color   color = ORANGE;
+};
 
 class StageScene : public Scene
 {
@@ -20,12 +47,21 @@ private:
 
     Vector2 player_pos{};
 
+    deque<player_bullet> player_bullet;
+
+    vector<Enemy> enemy;
+    float spawn_time = 0.0f;
+    vector<enemy_bullet> enemy_bullets;
+
+    void SpawnEnemy();
+    void UpdateEnemies(float dt);
+
     Texture2D bgTex{};
     float     bgY = 0.0f;
     float     bgSway = 0.0f;
     float     bgSwayY = 0.0f;
 
-    unsigned long long GAME_TICK = 0;
+    unsigned long long GT = 0;
 
 public:
     StageScene(SceneManager* sm, const string& t);
