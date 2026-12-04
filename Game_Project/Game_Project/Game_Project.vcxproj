@@ -161,6 +161,7 @@
     <ClCompile Include="StageScene.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Bullet.h" />
     <ClInclude Include="Character.h" />
     <ClInclude Include="CharacterSkill.h" />
     <ClInclude Include="Options.h" />

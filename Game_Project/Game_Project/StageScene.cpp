@@ -2,8 +2,11 @@
 
 #include "StageScene.h"
 #include "SceneManager.h"
+#include "Options.h"
 
 using namespace std;
+
+extern Options g_Options;
 
 namespace
 {
@@ -30,14 +33,14 @@ StageScene::StageScene(SceneManager* sm, const string& t) : manager(sm), title(t
 
 void StageScene::OnEnter()
 {
-    GAME_TICK = 0;
+    GT = 0;
 
     cout << title << " Entered" << endl;
     buttons.clear();
     player_pos = { 600.0f,900.0f };
     buttons.emplace_back(50, 50, 200, 50, "Back", [this]() { m_switch_to_level = true; });
 
-    bgTex = LoadTexture("..\\resource\\bg_grid_1280x2400.png");
+    bgTex = LoadTexture("..\\resource\\StageScene.png");
     bgY = 0.0f;
     bgSway = 0.0f;
     bgSwayY = 0.0f;
@@ -45,7 +48,7 @@ void StageScene::OnEnter()
 
 void StageScene::Update(float dt)
 {
-    GAME_TICK++;
+    GT++;
     for (auto& btn : buttons) btn.Update();
 
     const float speed = 300.0f;
@@ -58,6 +61,21 @@ void StageScene::Update(float dt)
     if (player_pos.x < 0.0f)player_pos.x = 0.0f;
     if (player_pos.y < 0.0f)player_pos.y = 0.0f;
     
+
+    if (IsKeyDown(KEY_SPACE) || g_Options.auto_fire) 
+    {
+        if (GT % 5 == 0) {
+            player_bullet.push_back({ player_pos ,500.0f ,4.0f ,YELLOW });
+        }
+    }
+
+    for (int i = 0; i < player_bullet.size(); i++)
+    {
+        if (player_bullet[i].location.y < 0)player_bullet.erase(player_bullet.begin() + i);
+        player_bullet[i].location.y -= player_bullet[i].speed * dt;
+    }
+    
+
 
     if (bgTex.width > 0.0f)
     {
@@ -101,8 +119,8 @@ void StageScene::Draw()
     //const string tip = "Gameplay goes here...";
     //DrawText(tip.c_str(), 400, 400, 30, WHITE);
 
-    const string GT = "GT: " + std::to_string(GAME_TICK);
-    DrawText(GT.c_str(), 1000, 80, 28, RED);
+    const string _GT = "GT: " + std::to_string(GT);
+    DrawText(_GT.c_str(), 1000, 80, 28, RED);
 
     for (auto& btn : buttons)
     {
@@ -115,6 +133,12 @@ void StageScene::Draw()
     //画自机
     DrawCircleV(player_pos, 12.0f, SKYBLUE);
     DrawCircleV(player_pos, 8.0f, RED);
+
+
+    for (int i = 0; i < player_bullet.size(); i++)
+    {
+        DrawCircleV(player_bullet[i].location, player_bullet[i].radius, player_bullet[i].color);
+    }
 }
 
 void StageScene::OnExit() {
