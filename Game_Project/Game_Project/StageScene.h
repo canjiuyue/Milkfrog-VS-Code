@@ -10,6 +10,13 @@
 using namespace std;
 
 class SceneManager;
+struct player_bullet
+{
+    Vector2 location{};
+    float speed = 500.0f;
+    float radius = 2.0f;
+    Color color = RED;
+};
 
 struct player_bullet
 {
