@@ -18,14 +18,6 @@ struct player_bullet
     Color color = RED;
 };
 
-struct player_bullet
-{
-    Vector2 location{};
-    float speed = 500.0f;
-    float radius = 2.0f;
-    Color color = RED;
-};
-
 struct Enemy
 {
     Vector2 location{};
@@ -54,7 +46,7 @@ private:
 
     Vector2 player_pos{};
 
-    deque<player_bullet> player_bullet;
+    deque<player_bullet> player_bullets;
 
     vector<Enemy> enemy;
     float spawn_time = 0.0f;

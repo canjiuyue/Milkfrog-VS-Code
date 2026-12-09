@@ -67,14 +67,14 @@ void StageScene::Update(float dt)
     if (IsKeyDown(KEY_SPACE) || g_Options.auto_fire) 
     {
         if (GT % 5 == 0) {
-            player_bullet.push_back({ player_pos ,500.0f ,4.0f ,YELLOW });
+            player_bullets.push_back({ player_pos ,500.0f ,4.0f ,YELLOW });
         }
     }
 
-    for (int i = 0; i < player_bullet.size(); i++)
+    for (int i = (int)player_bullets.size() - 1; i >= 0; --i)
     {
-        if (player_bullet[i].location.y < 0)player_bullet.erase(player_bullet.begin() + i);
-        player_bullet[i].location.y -= player_bullet[i].speed * dt;
+        player_bullets[i].location.y -= player_bullets[i].speed * dt;
+        if (player_bullets[i].location.y < 0) player_bullets.erase(player_bullets.begin() + i);
     }
     
     spawn_time += dt;
@@ -134,9 +134,9 @@ void StageScene::Update(float dt)
     {
         Enemy& e = enemy[i];
 
-        for (int j = (int)player_bullet.size() - 1; j >= 0; --j)
+        for (int j = (int)player_bullets.size() - 1; j >= 0; --j)
         {
-            const  auto& b = player_bullet[j];
+            const  auto& b = player_bullets[j];
 
             float dx = e.location.x - b.location.x;
             float dy = e.location.y - b.location.y;
@@ -144,7 +144,7 @@ void StageScene::Update(float dt)
 
             if (dx * dx + dy * dy <= r * r)
             {
-                player_bullet.erase(player_bullet.begin() + j);
+                player_bullets.erase(player_bullets.begin() + j);
                 enemy.erase(enemy.begin() + i);
                 break;
             }
@@ -230,9 +230,9 @@ void StageScene::Draw()
     DrawCircleV(player_pos, 8.0f, RED);
 
 
-    for (int i = 0; i < player_bullet.size(); i++)
+    for (int i = 0; i < player_bullets.size(); i++)
     {
-        DrawCircleV(player_bullet[i].location, player_bullet[i].radius, player_bullet[i].color);
+        DrawCircleV(player_bullets[i].location, player_bullets[i].radius, player_bullets[i].color);
     }
 }
 
