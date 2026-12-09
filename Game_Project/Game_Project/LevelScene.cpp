@@ -2,6 +2,9 @@
 
 #include "LevelScene.h"
 #include "SceneManager.h"
+#include "Assets.h"
+#include "Backdrop.h"
+#include "art_recipes.h"
 
 using namespace std;
 
@@ -11,14 +14,6 @@ void LevelScene::OnEnter()
 {
     cout << "Level Selection" << endl;
     buttons.clear();
-
-    bgPath = "..\\resource\\Level_Selection.png";
-    bgMark = false;
-    bgObject = LoadTexture(bgPath);
-    if (bgObject.id != 0)
-    {
-        bgMark = true;
-    }
 
     float btnWidth = 300;
     float btnHeight = 60;
@@ -34,6 +29,9 @@ void LevelScene::OnEnter()
 
 void LevelScene::Update(float dt)
 {
+    // same backdrop as the main menu (shared Backdrop: image + sway + scrim)
+    backdrop.Update(dt);
+
     for (auto& btn : buttons)
     {
         btn.Update();
@@ -71,26 +69,18 @@ void LevelScene::Update(float dt)
 
 void LevelScene::Draw()
 {
-    if (bgMark)
-    {
-        // Cover-fill: scale up to fill the window, crop the overflow.
-        // Stretching 1920x1080 straight to 1200x1200 squashes it.
-        const float W = (float)GetScreenWidth();
-        const float H = (float)GetScreenHeight();
-        const float sx = W / (float)bgObject.width;
-        const float sy = H / (float)bgObject.height;
-        const float scale = (sx > sy) ? sx : sy;
+    backdrop.Draw();
 
-        Rectangle src = { (bgObject.width - W / scale) * 0.5f,
-                          (bgObject.height - H / scale) * 0.5f,
-                          W / scale, H / scale };
-        Rectangle dst = { 0, 0, W, H };
-        DrawTexturePro(bgObject, src, dst, Vector2{ 0, 0 }, 0.0f, WHITE);
-    }
+    Assets& A = Assets::Get();
+    const float W = (float)GetScreenWidth();
 
-    string t = "Select Level...";
-    int w = MeasureText(t.c_str(), 60);
-    DrawText(t.c_str(), (1200 - w) / 2, 200, 60, RED);
+    const string t = "Select Level...";
+    const Vector2 sz = A.Measure(t.c_str(), 60);
+    const Vector2 pos{ (W - sz.x) * 0.5f, 200.0f };
+
+    Art::Glow(Vector2{ W * 0.5f, pos.y + sz.y * 0.5f }, sz.x * 0.55f,
+              Color{ 255, 60, 70, 255 }, 0.22f);
+    Art::DrawTextBold(A.Title(), t.c_str(), pos, 60.0f, 2.0f, Color{ 255, 92, 96, 255 });
 
     for (auto& btn : buttons)
     {
@@ -100,9 +90,5 @@ void LevelScene::Draw()
 
 void LevelScene::OnExit()
 {
-    if (bgMark)
-    {
-        UnloadTexture(bgObject);
-        bgMark = false;
-    }
+    // the texture is owned by Assets, nothing to unload here
 }

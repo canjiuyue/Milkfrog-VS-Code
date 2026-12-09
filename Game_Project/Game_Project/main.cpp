@@ -11,6 +11,8 @@
 #include "Options.h"
 #include "OptionsScene.h"
 #include "StageScene.h"
+#include "Assets.h"
+#include "Bgm.h"
 
 using namespace std;
 
@@ -40,6 +42,12 @@ int main()
     Load_Options("..\\resource\\options.ini");
 
     InitWindow(1200, 1200, "Touhou Red Magic Castle");
+    Assets::Get().Init("..\\resource\\", "fonts/kaiti.ttf", "cjk_chars.txt");
+
+    InitAudioDevice();
+    Bgm::Init("..\\resource\\bgm");
+    Bgm::SetVolume(0.7f);
+
     SetTargetFPS(60);
 
     SM.SwitchTo(SceneName::Menu);
@@ -47,6 +55,7 @@ int main()
     while (!WindowShouldClose())
     {
         float dt = GetFrameTime();
+        Bgm::Update();
         SM.Update(dt);
 
         BeginDrawing();
@@ -55,6 +64,9 @@ int main()
         EndDrawing();
     }
 
+    Bgm::Shutdown();
+    CloseAudioDevice();
+    Assets::Get().Shutdown();
     CloseWindow();
     return 0;
 }

@@ -4,6 +4,7 @@
 
 #include "Scene.h"
 #include "Button.h"
+#include "Backdrop.h"
 
 using namespace std;
 
@@ -19,9 +20,7 @@ private:
     vector<Button> buttons;
     SceneManager* manager;
 
-    Texture2D bgObject{};
-    bool bgMark = false;
-    const char* bgPath = nullptr;
+    Backdrop backdrop;   // shared with the main menu: image + sway + scrim
 
 public:
     LevelScene(SceneManager* sm);

@@ -1,5 +1,11 @@
 #include "SceneManager.h"
 
+#include <cstdio>
+
+#include "Bgm.h"
+
+#include <cstdio>
+
 int SceneManager::check() { return sceneDict.size(); }
 
 void SceneManager::RegisterScene(const SceneName& name, Scene* scene)
@@ -9,6 +15,9 @@ void SceneManager::RegisterScene(const SceneName& name, Scene* scene)
 
 bool SceneManager::SwitchTo(const SceneName& name)
 {
+    printf("[SwitchTo] -> %d\n", (int)name);
+    fflush(stdout);
+
     auto findIt = sceneDict.find(name);
     if (findIt == sceneDict.end())
     {
@@ -20,6 +29,7 @@ bool SceneManager::SwitchTo(const SceneName& name)
     }
     currentScene = findIt->second;
     currentScene->OnEnter();
+    Bgm::PlayRandom();          // every scene switch picks a new track
     return true;
 }
 

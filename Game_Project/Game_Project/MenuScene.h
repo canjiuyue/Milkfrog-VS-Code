@@ -4,6 +4,7 @@
 
 #include "Scene.h"
 #include "Button.h"
+#include "Backdrop.h"
 
 using namespace std;
 
@@ -17,8 +18,13 @@ private:
     bool m_switch_to_load = false;
     bool m_switch_to_options = false;
     SceneManager* manager;
+
+    Backdrop backdrop;      // shared image + sway + scrim
+
 public:
     MenuScene(SceneManager* sm);
+
+    void SetSway(float x, float y) { backdrop.Freeze(x, y); }   // screenshot hook
 
     void OnEnter() override;
 

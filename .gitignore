@@ -5,3 +5,7 @@ Game_Project/x64/
 
 # agent sandbox: experimental code and generated art, never committed
 /agent/
+Game_Project/Game_Project/Game_Project/
+Game_Project/Game_Project/Debug/
+Game_Project/resource/bgm/
+Game_Project/resource/fonts/

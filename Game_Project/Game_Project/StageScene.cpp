@@ -2,6 +2,9 @@
 
 #include "StageScene.h"
 #include "SceneManager.h"
+#include "Assets.h"
+#include "art_recipes.h"
+#include "anim_sprite.h"
 #include "Options.h"
 
 using namespace std;
@@ -28,6 +31,29 @@ float Drift(float value, bool negKey, bool posKey, float limit, float dt)
     return value;
 }
 }
+
+namespace
+{
+
+std::string HudLabel()
+{
+    static std::string cached;
+    if (cached.empty())
+    {
+        char* text = LoadFileText(Assets::Get().Path("demo_text.txt").c_str());
+        if (text != nullptr)
+        {
+            cached = text;
+            const size_t nl = cached.find(char(10));
+            if (nl != std::string::npos) cached = cached.substr(0, nl);
+            UnloadFileText(text);
+        }
+        if (cached.empty()) cached = "TOUHOU";
+    }
+    return cached;
+}
+
+} // namespace
 
 StageScene::StageScene(SceneManager* sm, const string& t) : manager(sm), title(t) {}
 
@@ -206,34 +232,67 @@ void StageScene::Draw()
     //const string tip = "Gameplay goes here...";
     //DrawText(tip.c_str(), 400, 400, 30, WHITE);
 
-    const string _GT = "GT: " + std::to_string(GT);
-    DrawText(_GT.c_str(), 1000, 80, 28, RED);
+    for (const auto& e : enemy)
+    {
+        Art::DrawEnemyBody(e.location, e.radius, e.color, (float)GT * 0.016f);
+    }
+
+    static AnimSprite s_player;
+    static bool s_tried = false;
+    if (!s_tried)
+    {
+        s_tried = true;
+        if (!LoadAnimSprite(s_player, "..\\resource\\player.png", "..\\resource\\player.json"))
+        {
+            TraceLog(LOG_WARNING, "player atlas missing, using placeholder");
+        }
+    }
+    if (s_player.tex.id != 0)
+    {
+        DrawAnimSprite(s_player, player_pos, 1.0f, (float)GT * 0.016f, WHITE);
+    }
+    else
+    {
+        Art::DrawShipPlaceholder(player_pos, 18.0f, SKYBLUE);
+    }
+
+    for (const auto& b : enemy_bullets)
+    {
+        Art::DrawBulletDiamond(b.location, b.radius * 3.4f, (float)GT * 2.0f, b.color);
+    }
+
+
+    for (int i = 0; i < (int)player_bullets.size(); i++)
+    {
+        Art::DrawBulletRound(player_bullets[i].location,
+                             player_bullets[i].radius + 2.0f,
+                             player_bullets[i].color,
+                             (float)GT * 0.016f);
+    }
+
+    Assets& A = Assets::Get();
+    const float panelW = 300.0f;
+    const float panelX = (float)GetScreenWidth() - panelW - 24.0f;
+    Art::DrawPanel(Rectangle{ panelX, 24.0f, panelW, 96.0f });
+
+    if (A.Title().texture.id != 0)
+    {
+        const string gt = "GT: " + std::to_string(GT);
+        Art::DrawTextBold(A.Title(), gt.c_str(), Vector2{ panelX + 20.0f, 34.0f }, 40.0f, 1.0f, RAYWHITE);
+
+        const string label = HudLabel();
+        const Vector2 sz = MeasureTextEx(A.Title(), label.c_str(), 44.0f, 2.0f);
+        Art::DrawTextBold(A.Title(), label.c_str(),
+                          Vector2{ (GetScreenWidth() - sz.x) * 0.5f, 40.0f }, 44.0f, 2.0f,
+                          Fade(RAYWHITE, 0.92f));
+    }
 
     for (auto& btn : buttons)
     {
         btn.Draw();
     }
 
-    for (const auto& e : enemy)
-    {
-        DrawCircleV(e.location, e.radius, e.color);
-    }
-
-    for (const auto& b : enemy_bullets)
-    {
-        DrawCircleV(b.location, b.radius, b.color);
-    }
-
-
-    //画自机
-    DrawCircleV(player_pos, 12.0f, SKYBLUE);
-    DrawCircleV(player_pos, 8.0f, RED);
-
-
-    for (int i = 0; i < player_bullets.size(); i++)
-    {
-        DrawCircleV(player_bullets[i].location, player_bullets[i].radius, player_bullets[i].color);
-    }
+    Art::DrawScanlines(Rectangle{ 0, 0, (float)GetScreenWidth(), (float)GetScreenHeight() }, 0.04f);
 }
 
 void StageScene::OnExit() {

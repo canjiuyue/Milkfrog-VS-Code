@@ -11,9 +11,11 @@ class Button
 {
 public:
     Rectangle rect;
-    string text;
+    string    text;
     function<void()> onClick;
+
     bool isHovered = false;
+    bool pressed   = false;   // armed by a press inside, fires on release inside
 
     Button(float x, float y, float w, float h, string t, function<void()> callback);
 

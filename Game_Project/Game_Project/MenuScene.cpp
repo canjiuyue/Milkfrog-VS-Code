@@ -2,8 +2,18 @@
 
 #include "MenuScene.h"
 #include "SceneManager.h"
+#include "Assets.h"
+#include "art_recipes.h"
+#include "Sway.h"
+#include "Backdrop.h"
 
 using namespace std;
+
+namespace
+{
+// 10% overscan: the sway needs room, otherwise an edge would show
+constexpr float kMenuOverscan = 1.10f;
+}
 
 MenuScene::MenuScene(SceneManager* sm) : manager(sm) {}
 
@@ -26,7 +36,9 @@ void MenuScene::OnEnter()
 
 void MenuScene::Update(float dt)
 {
-    for (auto& btn : buttons)
+    backdrop.Update(dt);
+
+for (auto& btn : buttons)
     {
         btn.Update();
     }
@@ -50,9 +62,20 @@ void MenuScene::Update(float dt)
 
 void MenuScene::Draw()
 {
-    string t = "Touhou Red Magic Castle";
-    int w = MeasureText(t.c_str(), 60);
-    DrawText(t.c_str(), (1200 - w) / 2, 200, 60, RED);
+    Assets& A = Assets::Get();
+    const float W = (float)GetScreenWidth();
+    const float H = (float)GetScreenHeight();
+
+    backdrop.Draw();
+
+    // ---- title ----
+    const string t = "Touhou Red Magic Castle";
+    const Vector2 sz = A.Measure(t.c_str(), 60);
+    const Vector2 pos{ (W - sz.x) * 0.5f, H * 0.17f };
+
+    Art::Glow(Vector2{ W * 0.5f, pos.y + sz.y * 0.5f }, sz.x * 0.55f,
+              Color{ 255, 60, 70, 255 }, 0.22f);
+    Art::DrawTextBold(A.Title(), t.c_str(), pos, 60.0f, 2.0f, Color{ 255, 92, 96, 255 });
 
     for (auto& btn : buttons)
     {

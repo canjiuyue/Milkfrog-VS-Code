@@ -2,6 +2,7 @@
 
 #include "LoadScene.h"
 #include "SceneManager.h"
+#include "Assets.h"
 
 using namespace std;
 
@@ -37,8 +38,9 @@ void LoadScene::Update(float dt)
 void LoadScene::Draw()
 {
     string t = "Select Load...";
-    int w = MeasureText(t.c_str(), 60);
-    DrawText(t.c_str(), (1200 - w) / 2, 200, 60, RED);
+    Assets& A = Assets::Get();
+    const Vector2 sz = A.Measure(t.c_str(), 60);
+    A.Text(t.c_str(), (1200 - sz.x) * 0.5f, 200.0f, 60.0f, RED);
 
     for (auto& btn : buttons)
     {
