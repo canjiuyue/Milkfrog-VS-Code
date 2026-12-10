@@ -72,11 +72,21 @@ void StageScene::OnEnter()
     bgY = 0.0f;
     bgSway = 0.0f;
     bgSwayY = 0.0f;
+    p.clear();
+    p_score = 0;
+    hit_flash_time = 0.0f;
+    invincible_time = 0.0f;
+    player_hp = 3;
+
 }
 
 void StageScene::Update(float dt)
 {
     GT++;
+
+    if (hit_flash_time > 0.0f) hit_flash_time -= dt;
+    if (invincible_time > 0.0f) invincible_time -= dt;
+
     for (auto& btn : buttons) btn.Update();
 
     const float speed = 300.0f;
@@ -170,11 +180,55 @@ void StageScene::Update(float dt)
 
             if (dx * dx + dy * dy <= r * r)
             {
+                P drop;
+                drop.location = e.location;
+                drop.velocityY = 90.0f;
+                drop.radius = 10.0f;
+                p.push_back(drop);
+
                 player_bullets.erase(player_bullets.begin() + j);
                 enemy.erase(enemy.begin() + i);
                 break;
             }
         }
+    }
+
+    // 敌人子弹 → 玩家：命中则闪烁 + 短暂无敌 + 扣血
+    if (invincible_time <= 0.0f)
+    {
+        for (int k = (int)enemy_bullets.size() - 1; k >= 0; --k)
+        {
+            const auto& b = enemy_bullets[k];
+            float dx = player_pos.x - b.location.x;
+            float dy = player_pos.y - b.location.y;
+            float r = player_radius + b.radius;
+            if (dx * dx + dy * dy <= r * r)
+            {
+                enemy_bullets.erase(enemy_bullets.begin() + k);
+                hit_flash_time = 0.5f;
+                invincible_time = 1.0f;
+                --player_hp;
+                break;
+            }
+        }
+    }
+
+    for (int k = (int)p.size() - 1; k >= 0; --k)
+    {
+        P& item = p[k];
+        item.location.y += item.velocityY * dt;
+
+        float dx = player_pos.x - item.location.x;
+        float dy = player_pos.y - item.location.y;
+        float r = player_radius + item.radius + 6.0f;
+        if (dx * dx + dy * dy <= r * r)
+        {
+            ++p_score;
+            p.erase(p.begin() + k);
+            continue;
+        }
+        if (item.location.y > GetScreenHeight() + 20.0f)
+            p.erase(p.begin() + k);
     }
 
     for (int i = (int)enemy_bullets.size() - 1; i >= 0; --i)
@@ -237,8 +291,14 @@ void StageScene::Draw()
         Art::DrawEnemyBody(e.location, e.radius, e.color, (float)GT * 0.016f);
     }
 
+    for (const auto& d : p)
+    {
+        Art::DrawPowerItem(d.location, d.radius * 1.3f, (float)GT * 0.016f);
+    }
+
     static AnimSprite s_player;
     static bool s_tried = false;
+
     if (!s_tried)
     {
         s_tried = true;
@@ -247,15 +307,23 @@ void StageScene::Draw()
             TraceLog(LOG_WARNING, "player atlas missing, using placeholder");
         }
     }
+
+    const bool flashingRed = hit_flash_time > 0.0f &&((int)(hit_flash_time * 20.0f) % 2 == 0);Color playerTint = WHITE;
+    if (flashingRed)              
+        playerTint = RED;
+    else if (invincible_time > 0.0f) 
+        playerTint = Fade(WHITE, 0.55f);
+
     if (s_player.tex.id != 0)
     {
-        DrawAnimSprite(s_player, player_pos, 1.0f, (float)GT * 0.016f, WHITE);
+        DrawAnimSprite(s_player, player_pos, 1.0f, (float)GT * 0.016f, playerTint);
     }
     else
     {
-        Art::DrawShipPlaceholder(player_pos, 18.0f, SKYBLUE);
+        Art::DrawShipPlaceholder(player_pos, 18.0f, flashingRed ? RED : SKYBLUE);
     }
 
+ 
     for (const auto& b : enemy_bullets)
     {
         Art::DrawBulletDiamond(b.location, b.radius * 3.4f, (float)GT * 2.0f, b.color);
@@ -279,6 +347,9 @@ void StageScene::Draw()
     {
         const string gt = "GT: " + std::to_string(GT);
         Art::DrawTextBold(A.Title(), gt.c_str(), Vector2{ panelX + 20.0f, 34.0f }, 40.0f, 1.0f, RAYWHITE);
+
+        const string ps = "P: " + std::to_string(p_score);
+        Art::DrawTextBold(A.Title(), ps.c_str(), Vector2{ panelX + 20.0f, 78.0f }, 28.0f, 1.0f, GOLD);
 
         const string label = HudLabel();
         const Vector2 sz = MeasureTextEx(A.Title(), label.c_str(), 44.0f, 2.0f);

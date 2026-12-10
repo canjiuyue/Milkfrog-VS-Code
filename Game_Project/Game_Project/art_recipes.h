@@ -288,6 +288,29 @@ inline void DrawEnemyBody(Vector2 p, float r, Color body, float t)
     DrawCircleV(p, r * 0.20f, Fade(WHITE, 0.70f));
 }
 
+// 画一个东方红魔乡风格的 P 道具：红色菱形方块 + 白边 + 中心 P 字。
+//
+// 参数：
+//   p —— 中心位置（屏幕坐标）。
+//   r —— 半径（像素），决定方块大小。
+//   t —— 时间（秒），用于轻微呼吸缩放。
+inline void DrawPowerItem(Vector2 p, float r, float t)
+{
+    const float breathe = 1.0f + 0.06f * std::sin(t * 4.0f);
+    r *= breathe;
+
+    Glow(p, r * 2.4f, RED, 0.5f);                          // 红色光晕
+
+    DrawPoly(p, 4, r * 1.18f, 0.0f, Fade(WHITE, 0.95f));   // 白色描边菱形
+    DrawPoly(p, 4, r, 0.0f, RED);                          // 红色本体
+    DrawPoly(p, 4, r * 0.55f, 0.0f, Fade(MAROON, 0.9f));   // 暗红内芯
+
+    const int fs = (int)(r * 1.15f);
+    const int tw = MeasureText("P", fs);
+    DrawText("P", (int)(p.x - tw / 2), (int)(p.y - fs * 0.62f), fs, WHITE);
+}
+
+
 // ------------------------------------------------------------------ UI -----
 
 // 半透明圆角面板（HUD 底板、信息框）。

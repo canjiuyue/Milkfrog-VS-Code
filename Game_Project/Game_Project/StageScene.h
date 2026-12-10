@@ -36,6 +36,14 @@ struct enemy_bullet
     Color   color = ORANGE;
 };
 
+struct P
+{
+    Vector2 location{};
+    float   velocityY = 90.0f;
+    float   radius = 10.0f;
+};
+
+
 class StageScene : public Scene
 {
 private:
@@ -51,6 +59,14 @@ private:
     vector<Enemy> enemy;
     float spawn_time = 0.0f;
     vector<enemy_bullet> enemy_bullets;
+
+    vector<P> p;
+    int    p_score = 0;
+    float  hit_flash_time = 0.0f;
+    float  invincible_time = 0.0f; 
+    int    player_hp = 3;
+    float  player_radius = 8.0f;
+
 
     void SpawnEnemy();
     void UpdateEnemies(float dt);
