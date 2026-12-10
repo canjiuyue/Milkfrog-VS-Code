@@ -310,6 +310,32 @@ inline void DrawPowerItem(Vector2 p, float r, float t)
     DrawText("P", (int)(p.x - tw / 2), (int)(p.y - fs * 0.62f), fs, WHITE);
 }
 
+// 心形字体（Segoe UI Emoji 的 U+1F5A4 实心爱心），全局加载一次。
+extern Font g_heartFont;
+
+inline void DrawHeart(Vector2 p, float r, Color c)
+{
+    Glow(p, r * 0.75f, c, 0.22f);                       // 柔光垫底
+    if (g_heartFont.texture.id != 0)
+    {
+        const char* heart = "\xF0\x9F\x96\xA4";        // UTF-8: U+1F5A4 🖤
+        const int tw = (int)MeasureTextEx(g_heartFont, heart, r * 2.0f, 0).x;
+        DrawTextEx(g_heartFont, heart,
+            Vector2{ p.x - tw * 0.5f, p.y - r * 1.05f },
+            r * 2.0f, 0, c);
+    }
+    else
+    {
+        // 兜底：字体加载失败时用几何图形画个心
+        DrawCircleV(Vector2{ p.x - r * 0.32f, p.y - r * 0.22f }, r * 0.42f, c);
+        DrawCircleV(Vector2{ p.x + r * 0.32f, p.y - r * 0.22f }, r * 0.42f, c);
+        DrawTriangle(Vector2{ p.x - r * 0.70f, p.y - r * 0.02f },
+            Vector2{ p.x + r * 0.70f, p.y - r * 0.02f },
+            Vector2{ p.x, p.y + r * 0.80f }, c);
+    }
+}
+
+
 
 // ------------------------------------------------------------------ UI -----
 

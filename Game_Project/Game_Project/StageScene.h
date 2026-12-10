@@ -43,6 +43,17 @@ struct P
     float   radius = 10.0f;
 };
 
+// 通用特效粒子：受击火花 / 死亡爆炸 / 玩家受击，共用一个轻量结构。
+// kind: 0=小怪受击火花  1=小怪死亡爆炸  2=玩家受击冲击
+struct FxParticle
+{
+    Vector2 location{};
+    float   life = 0.0f;      // 剩余时间
+    float   maxLife = 0.3f;   // 总时长
+    float   radius = 12.0f;   // 尺寸基准
+    Color   color = WHITE;
+    int     kind = 0;
+};
 
 class StageScene : public Scene
 {
@@ -67,6 +78,15 @@ private:
     int    player_hp = 3;
     float  player_radius = 8.0f;
 
+    vector<FxParticle> effects;
+    float enemy_max_hp = 3.0f;   // 小怪血量上限
+
+    bool  game_over = false;
+    float game_over_time = 0.0f;
+    bool  player_dead = false;
+
+    vector<Button> game_over_buttons;
+    bool  m_restart_game = false;
 
     void SpawnEnemy();
     void UpdateEnemies(float dt);
