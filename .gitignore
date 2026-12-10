@@ -6,6 +6,25 @@ Game_Project/x64/
 # agent sandbox: experimental code and generated art, never committed
 /agent/
 Game_Project/Game_Project/Game_Project/
-Game_Project/Game_Project/Debug/
 Game_Project/resource/bgm/
 Game_Project/resource/fonts/
+
+# MSVC build outputs (never commit generated binaries)
+Game_Project/Debug/
+Game_Project/Release/
+Game_Project/Game_Project/Debug/
+Game_Project/Game_Project/Release/
+Game_Project/Game_Project/x64/
+Game_Project/x64/
+*.obj
+*.tlog
+*.pdb
+*.idb
+*.iobj
+*.ipdb
+*.ilk
+*.exp
+*.log
+*.recipe
+*.lastbuildstate
+*.obj.dt.*
